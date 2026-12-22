@@ -357,10 +357,8 @@ function run {
 	case $fn in
 		# ARITY 0
 		R) REPLY=i$RANDOM ;;
-		P) if IFS= read -r REPLY; then
+		P) if IFS= read -r || [[ -n $REPLY ]]; then
 				REPLY=s${REPLY%$'\r'}
-			elif [[ -n $REPLY ]] then
-				REPLY=s$REPLY
 			else
 				REPLY=N
 			fi ;;
